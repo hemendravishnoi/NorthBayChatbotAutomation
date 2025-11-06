@@ -30,6 +30,7 @@ namespace NorthBay.AI.Automation.Hooks {
         [BeforeTestRun(Order = 0)]
         public static void BeforeTestRun() {
             _extent = ExtentReportHelper.GetReporter();
+            LogHelper.Info("Test run started");
         }
 
         [BeforeFeature(Order = 0)]
@@ -55,11 +56,13 @@ namespace NorthBay.AI.Automation.Hooks {
 
             // Extent: create scenario node
             _scenario = _feature.CreateNode(_scenarioContext.ScenarioInfo.Title);
+            LogHelper.Info("Test case run has started for scenario " + _scenarioContext.ScenarioInfo.Title);
         }
 
         [BeforeScenario(Order = 1)]
         public async Task LaunchBrowser() {
             await Browser.LaunchAsync();
+            LogHelper.Info("Browser has been launched successfully");
         }
 
         [AfterStep]
@@ -83,6 +86,7 @@ namespace NorthBay.AI.Automation.Hooks {
 
                     await Browser.Page.ScreenshotAsync(new() { Path = filePath, FullPage = true });
                     failureNode.AddScreenCaptureFromPath(filePath);
+                    LogHelper.Info("Screenshot taken and added to path " + filePath);
                 }
             }
         }
@@ -100,6 +104,7 @@ namespace NorthBay.AI.Automation.Hooks {
         [AfterTestRun(Order = 1000)]
         public static void AfterTestRun() {
             ExtentReportHelper.Flush();
+            LogHelper.Info("Test run completed");
         }
     }
 }

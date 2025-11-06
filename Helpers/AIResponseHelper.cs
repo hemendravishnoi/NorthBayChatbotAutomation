@@ -1,6 +1,7 @@
 ﻿using HtmlAgilityPack;
 using Microsoft.ML;
 using Microsoft.ML.Data;
+using System.Collections.Generic;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -44,6 +45,7 @@ public static class AIResponseHelper {
     }
 
     public static double CosineSimilarityTFIDF(string text1, string text2) {
+        LogHelper.Info("Similarity check performing with TF-IDF");
         // --- 1️⃣ Tokenize and clean both texts ---
         var words1 = Tokenize(text1);
         var words2 = Tokenize(text2);
@@ -107,6 +109,7 @@ public static class AIResponseHelper {
     }
 
     public static double CosineSimilarityMicrosoftML(string text1, string text2) {
+        LogHelper.Info("Similarity check performing with Microsoft ML");
         var cleanText1 = RemoveStopWords(text1);
         var cleanText2 = RemoveStopWords(text2);
         var ml = new MLContext();
@@ -133,6 +136,7 @@ public static class AIResponseHelper {
     }
 
     private static string RemoveStopWords(string text) {
+        LogHelper.Info("Stop words has been removed successfully " + string.Join(", ", stopWords));
         var words = text.ToLower()
                         .Split(new[] { ' ', '.', ',', ';', ':', '-', '!', '?', '\n', '\r', '\t' },
                                StringSplitOptions.RemoveEmptyEntries)
@@ -164,7 +168,7 @@ public static class AIResponseHelper {
                 "img", "input", "link", "meta", "param",
                 "source", "track", "wbr"
             };
-
+        LogHelper.Info("Void elements are ignored for checking broken HTML " + string.Join(", ", VoidElements));
         var allNodes = htmlDoc.DocumentNode.Descendants().ToList();
         foreach (var node in allNodes) {
             // Skip void elements

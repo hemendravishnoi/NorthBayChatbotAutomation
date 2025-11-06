@@ -15,6 +15,7 @@ namespace NorthBay.AI.Automation.Helpers {
                 string reportsDir = Path.Combine(basePath, "TestResults", "Extent");
                 Directory.CreateDirectory(reportsDir);
                 string reportPath = Path.Combine(reportsDir, $"ExtentReport_{DateTime.Now:yyyyMMdd_HHmmss}.html");
+                LogHelper.Info("Report has been created to the path " + reportPath);
 
                 var spark = new ExtentSparkReporter(reportPath);
                 spark.Config.DocumentTitle = "Automation Report";

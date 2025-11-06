@@ -14,6 +14,7 @@ namespace NorthBay.AI.Automation.Helpers {
         /// Returns "unknown" if the text is empty or undetectable.
         /// </summary>
         public static string Detect(string text) {
+            LogHelper.Info("Language detection requested");
             if (string.IsNullOrWhiteSpace(text)) {
                 LogHelper.Error("Text received for language detection found to be NULL");
                 return "unknown";
