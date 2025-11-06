@@ -1,0 +1,44 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio files
+.vs/
+*.psess
+*.vsp
+*.vspscc
+
+# Rider
+.idea/
+
+# Packages
+*.nupkg
+packages/
+*.snk
+
+# Test results
+TestResult*/
+*.trx
+*.TestResults.xml
+
+# NuGet
+.nuget/
+*.nupkg
+*.nuspec
+*.dll
+*.exe
+
+# Others
+*.tmp
+*.bak
+*.swp
+*.dbmdl
+*.jfm
+*.pdb
+*.cache
+*.vsidx
