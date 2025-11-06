@@ -26,6 +26,11 @@ TestResult*/
 *.trx
 *.TestResults.xml
 
+# Test results
+Logs*/
+*.trx
+*.TestResults.xml
+
 # NuGet
 .nuget/
 *.nupkg
